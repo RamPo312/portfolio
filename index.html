@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Ram Polarapu — Kubernetes & Platform Engineer</title>
+<meta name="description" content="Portfolio of Ram Polarapu, Kubernetes & Platform Engineer specializing in EKS/AKS, Terraform, GitOps, CI/CD, observability, and GPU-enabled Kubernetes for AI/ML inference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#0b1b2b; --muted:#526575;
+  --line:#d7e0e7; --accent:#0077b5; --accent2:#00a3a3; --amber:#b77900; --navy:#071827;
+  --chip:#e8f3f8; --good:#087f5b; --shadow:0 18px 45px rgba(7,24,39,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#06121e;--surface:#0b1e30;--surface2:#0e263c;--ink:#edf5fa;--muted:#a7bccb;--line:#1d3a50;--accent:#35a7e8;--accent2:#2dd4bf;--amber:#f5b94b;--navy:#04101c;--chip:#12314a;--good:#3ddc97;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent)} button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px}
+.brand{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center;padding:8px 0}
+.brandmark{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;border:1px solid var(--line)}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:9px 10px;border-radius:999px}
+nav a:hover{color:var(--ink);background:var(--surface2)}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(0,163,163,.28),transparent 60%),radial-gradient(700px 420px at 0% 110%,rgba(0,119,181,.30),transparent 60%),var(--navy);color:#f2f8fc;overflow:hidden}
+.hero .wrap{padding:64px 20px 54px;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.avail{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:#cdeaf7}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 5px rgba(61,220,151,.18)}
+h1{font-family:Archivo,sans-serif;font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.035em;margin:20px 0 14px}
+.role{font-size:clamp(20px,3vw,28px);font-weight:700;color:#8fd8f2;margin:0 0 16px}
+.lede{font-size:17px;color:#c9dbe7;max-width:640px;margin:0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px;border:1px solid transparent;min-height:48px}
+.btn.primary{background:#0a8ac2;color:#fff}.btn.primary:hover{background:#0b9bd8}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.light{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:#a9c4d6;font-size:14px}
+.panel{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.panelhead{display:flex;justify-content:space-between;align-items:center;color:#9fc6da;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.statusrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
+.statusrow b{text-align:right}.ok{color:#3ddc97}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-28px auto 0;position:relative;z-index:2}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.metric strong{font-family:Archivo,sans-serif;font-size:34px;letter-spacing:-.03em;display:block;line-height:1}
+.metric span{color:var(--muted);font-size:14px;display:block;margin-top:7px}
+section{padding:64px 0 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+h2{font-family:Archivo,sans-serif;font-size:clamp(30px,4.5vw,44px);letter-spacing:-.03em;line-height:1.05;margin:0}
+.sec-head p{color:var(--muted);max-width:520px;margin:0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;color:var(--accent2);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 15px;font-weight:700}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 8px 28px rgba(7,24,39,.05)}
+.card.featured{grid-column:span 2;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;border-top:5px solid var(--accent2)}
+.tag{display:inline-block;background:var(--chip);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
+.card h3{font-family:Archivo,sans-serif;font-size:27px;letter-spacing:-.02em;margin:14px 0 10px;line-height:1.15}
+.card p{color:var(--muted);margin:0 0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600}
+.repo-list{display:grid;gap:10px;align-content:start}
+.repo{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--surface2)}
+.repo:hover{border-color:var(--accent)}
+.repo b{display:flex;justify-content:space-between;gap:12px}.repo span{color:var(--muted);font-size:14px;display:block;margin-top:4px}
+.arrow{color:var(--accent)}
+.project-link{font-weight:800;text-decoration:none;display:inline-flex;padding:8px 0}
+.timeline{display:grid;gap:0}
+.job{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:28px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:14px}
+.where{font-weight:800;margin-top:5px}
+.job h3{font-family:Archivo,sans-serif;font-size:24px;margin:0 0 8px;letter-spacing:-.02em}
+.job ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.job li{margin:7px 0}.job li::marker{color:var(--accent2)}
+.impact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.impact span{background:var(--chip);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.skill h3{margin:0 0 12px;font-size:17px}
+.skill p{color:var(--muted);margin:0;font-size:14.5px}
+.certs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.cert{background:var(--navy);color:#eef7fc;border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.cert .badge{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900}
+.cert h3{font-family:Archivo,sans-serif;font-size:22px;line-height:1.2;margin:18px 0 6px}
+.cert p{color:#aac6d8;margin:0;font-size:14px}
+.cert.edu{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cert.edu p{color:var(--muted)}.cert.edu .badge{background:var(--chip);color:var(--accent)}
+.contact{margin:70px 0 54px;background:radial-gradient(700px 360px at 90% 0%,rgba(0,163,163,.35),transparent 60%),var(--navy);color:#fff;border-radius:26px;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+.contact h2{color:#fff}.contact p{color:#bfd6e4}
+.contact-actions{display:grid;gap:10px}
+.contact-actions a,.contact-actions button{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:15px 17px;font-weight:700;text-align:left;width:100%}
+footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.25);padding:12px 17px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(max-width:860px){
+  nav{display:none}.hero .wrap{grid-template-columns:1fr;padding-top:44px}
+  .metrics{grid-template-columns:1fr 1fr}.projects,.skills,.certs{grid-template-columns:1fr}
+  .card.featured{grid-column:auto;grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:8px}
+  .sec-head{display:block}.sec-head p{margin-top:10px}.contact{grid-template-columns:1fr;padding:30px 24px}
+}
+@media(max-width:460px){.metrics{grid-template-columns:1fr 1fr}.metric{padding:16px}.metric strong{font-size:27px}.ctas{flex-direction:column;align-items:stretch}.ctas .btn{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#top"><span class="brandmark">RP</span> Ram Polarapu</a>
+  <nav aria-label="Portfolio sections">
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <div>
+      <span class="avail"><span class="dot"></span> Kubernetes &amp; Platform Engineer · Atlanta, GA</span>
+      <h1>Ram<br>Polarapu</h1>
+      <p class="role">I build Kubernetes platforms teams can ship on — safely, repeatedly, and at scale.</p>
+      <p class="lede">4+ years designing cloud-native infrastructure across AWS and Azure: enterprise EKS/AKS platforms, Terraform automation, GitOps with Argo CD, CI/CD with Jenkins and GitHub Actions, full-stack observability, and GPU-enabled Kubernetes for AI/ML inference.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://www.linkedin.com/in/ram-polarapu-034435246/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        <a class="btn ghost" href="https://github.com/RamPo312" target="_blank" rel="noopener">View GitHub ↗</a>
+        <a class="btn ghost" href="mailto:polarapuram@gmail.com">Email me</a>
+      </div>
+      <div class="meta"><span>Atlanta, Georgia, USA</span><span>Open to remote, hybrid &amp; on-site roles across the US</span></div>
+    </div>
+    <aside class="panel" aria-label="Platform snapshot">
+      <div class="panelhead"><span class="mono">platform / status</span><span class="ok">● healthy</span></div>
+      <div class="statusrow"><span>Current role</span><b>EPAM Systems</b></div>
+      <div class="statusrow"><span>Platform reach</span><b>50+ engineering teams</b></div>
+      <div class="statusrow"><span>Availability</span><b>99.9%</b></div>
+      <div class="statusrow"><span>Core stack</span><b>EKS · Terraform · Argo CD</b></div>
+      <div class="statusrow"><span>AI infrastructure</span><b>GPU Kubernetes inference</b></div>
+      <div class="statusrow"><span>Credentials</span><b>CKA · AWS Solutions Architect</b></div>
+    </aside>
+  </div></div>
+
+  <div class="wrap"><div class="metrics" aria-label="Career highlights">
+    <div class="metric"><strong>50+</strong><span>engineering teams supported on EKS at EPAM</span></div>
+    <div class="metric"><strong>−70%</strong><span>deployment complexity through GitOps standardization</span></div>
+    <div class="metric"><strong>−90%</strong><span>infrastructure provisioning time with Terraform modules</span></div>
+    <div class="metric"><strong>30+</strong><span>legacy applications migrated to AWS EKS</span></div>
+  </div></div>
+
+  <section id="projects"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Selected work · GitHub @RamPo312</div><h2>Projects I built<br>end to end.</h2></div>
+    <p>Hands-on platform work spanning application delivery, cloud infrastructure, and GitOps — the same patterns I run in production.</p></div>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI / AIOps</button>
+      <button type="button" data-filter="eks" aria-pressed="false">EKS &amp; DevOps</button>
+      <button type="button" data-filter="platform" aria-pressed="false">Platform engineering</button>
+    </div>
+
+    <div class="projects">
+      <article class="card featured" data-tags="ai eks platform">
+        <div>
+          <span class="tag">Featured · AIOps</span>
+          <h3>ChatOps AI Platform</h3>
+          <p>A three-part AI operations platform built the way a production platform team would ship it: a Next.js + FastAPI application running on Kubernetes, AWS infrastructure provisioned with Terraform (EKS, VPC, IAM), and Argo CD GitOps delivery with blue-green deployments and monitoring.</p>
+          <div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">AWS EKS</span><span class="chip">Argo CD</span><span class="chip">Blue-Green</span><span class="chip">CI/CD</span></div>
+          <p style="margin:0"><strong style="color:var(--ink)">Why it matters:</strong> it shows the full platform loop — app, infrastructure, and delivery — designed as one system, not three disconnected demos.</p>
+        </div>
+        <div class="repo-list">
+          <a class="repo" href="https://github.com/RamPo312/chatops-ai-platform-app" target="_blank" rel="noopener"><b>chatops-ai-platform-app <span class="arrow">↗</span></b><span>Next.js + FastAPI application, containerized for Kubernetes with CI/CD.</span></a>
+          <a class="repo" href="https://github.com/RamPo312/chatops-ai-platform-infra" target="_blank" rel="noopener"><b>chatops-ai-platform-infra <span class="arrow">↗</span></b><span>Terraform for AWS EKS, VPC, and IAM — the platform foundation.</span></a>
+          <a class="repo" href="https://github.com/RamPo312/chatops-ai-platform-gitops" target="_blank" rel="noopener"><b>chatops-ai-platform-gitops <span class="arrow">↗</span></b><span>Argo CD GitOps with blue-green releases and monitoring.</span></a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="eks platform">
+        <span class="tag">Featured · DevOps</span>
+        <h3>EKS DevOps Project</h3>
+        <p>End-to-end DevOps delivery of containerized applications on AWS EKS — Docker images, Terraform-provisioned infrastructure, and GitHub Actions pipelines from commit to cluster.</p>
+        <div class="chips"><span class="chip">AWS EKS</span><span class="chip">Docker</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span></div>
+        <a class="project-link" href="https://github.com/RamPo312/eks-devops-project1" target="_blank" rel="noopener">View repository ↗</a>
+      </article>
+
+      <article class="card" data-tags="platform eks">
+        <span class="tag">Enterprise platform</span>
+        <h3>Pharma DevOps Platform</h3>
+        <p>Enterprise-style platform stack for a regulated-industry workload: Terraform and Kubernetes with Helm packaging, Jenkins CI, Argo CD delivery, and Prometheus/Grafana observability.</p>
+        <div class="chips"><span class="chip">Terraform</span><span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">Jenkins</span><span class="chip">Argo CD</span><span class="chip">Prometheus</span><span class="chip">Grafana</span></div>
+        <a class="project-link" href="https://github.com/RamPo312" target="_blank" rel="noopener">Explore on GitHub ↗</a>
+      </article>
+
+      <article class="card" data-tags="platform eks">
+        <span class="tag">Microservices</span>
+        <h3>E-Commerce Platform</h3>
+        <p>A multi-repository e-commerce platform split the platform-engineering way — application, GitOps, and infrastructure concerns separated so each can evolve and deploy independently.</p>
+        <div class="chips"><span class="chip">App</span><span class="chip">GitOps</span><span class="chip">Infrastructure</span><span class="chip">Kubernetes</span></div>
+        <a class="project-link" href="https://github.com/RamPo312" target="_blank" rel="noopener">Explore on GitHub ↗</a>
+      </article>
+
+      <article class="card" data-tags="ai platform">
+        <span class="tag">In production</span>
+        <h3>GPU Kubernetes for AI Inference</h3>
+        <p>At EPAM, partnering with AI/ML teams on GPU-capable EKS node groups for containerized inference — workload isolation with node affinity, taints and tolerations, model-serving infrastructure, and GPU observability via NVIDIA DCGM Exporter, Prometheus, Grafana, and OpenTelemetry.</p>
+        <div class="chips"><span class="chip">GPU scheduling</span><span class="chip">Model serving</span><span class="chip">NVIDIA DCGM</span><span class="chip">OpenTelemetry</span></div>
+        <a class="project-link" href="#experience">See the EPAM role ↓</a>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Experience</div><h2>Where the<br>platforms shipped.</h2></div>
+    <p>From cloud infrastructure automation in India to enterprise Kubernetes platforms supporting dozens of teams in the US.</p></div>
+
+    <div class="timeline">
+      <article class="job">
+        <div><div class="when">May 2025 — Present</div><div class="where">EPAM Systems · USA</div></div>
+        <div><h3>Kubernetes &amp; Platform Engineer</h3>
+          <ul>
+            <li>Architect and maintain enterprise Amazon EKS platforms supporting <strong>50+ engineering teams</strong> — multi-cluster architecture, Argo CD GitOps, reusable platform services, and standardized Helm/GitHub Actions deployments for microservices and AI inference apps.</li>
+            <li>Built CI/CD with Jenkins, GitHub Actions, and Helm including SAST, dependency, and container image scanning, holding <strong>99.9% platform availability</strong>.</li>
+            <li>Reusable Terraform modules for EKS, VPC, IAM, storage, and networking across dev, staging, and production.</li>
+            <li>GPU-enabled Kubernetes for AI/ML inference with Prometheus, Grafana, CloudWatch, OpenTelemetry, and NVIDIA DCGM observability.</li>
+          </ul>
+          <div class="impact"><span>Deployment complexity −70%</span><span>Provisioning time −90%</span><span>99.9% availability</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div><div class="when">Dec 2021 — Aug 2023</div><div class="where">LTIMindtree · India</div></div>
+        <div><h3>Platform Engineer — Infrastructure Automation</h3>
+          <ul>
+            <li>Led migration of <strong>30+ legacy on-premise applications</strong> to AWS EKS, including cluster design and Prometheus/Grafana monitoring.</li>
+            <li>Terraform + CloudFormation IaC framework for repeatable, version-controlled environments across multiple deployments.</li>
+            <li>End-to-end Jenkins/GitLab CI pipelines for 30+ microservices; multi-AZ high availability for critical banking systems.</li>
+            <li>Centralized monitoring and logging with Prometheus, Grafana, ELK, and CloudWatch.</li>
+          </ul>
+          <div class="impact"><span>Infrastructure cost −30%</span><span>Release efficiency +40%</span><span>Provisioning: 1 week → 2 hours</span><span>Incident response −35%</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div><div class="when">Jan 2020 — Nov 2021</div><div class="where">Cognizant · India</div></div>
+        <div><h3>Cloud Infrastructure &amp; Automation Engineer</h3>
+          <ul>
+            <li>Provisioned and managed scalable AWS infrastructure on EKS with Terraform — cluster autoscaling and VPC network segmentation.</li>
+            <li>CloudFormation/Terraform automation for repeatable deployments across dev, staging, and production.</li>
+            <li>Monitoring and alerting with Prometheus, Grafana, and CloudWatch; Kubernetes security via RBAC, network policies, and secrets management.</li>
+          </ul>
+          <div class="impact"><span>Manual effort −45%</span><span>Downtime −30%</span><span>Deployment failures −25%</span></div>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Toolbox</div><h2>Skills, grouped<br>by how I work.</h2></div>
+    <p>Platform engineering first — every tool below is one I have used to build or run real systems.</p></div>
+    <div class="skills">
+      <div class="skill"><h3>Kubernetes &amp; Platform</h3><p>EKS, AKS, Helm, Argo CD, GitOps, multi-cluster deployments, internal developer platforms, self-service infrastructure, RBAC, network policies, pod security, GPU-enabled Kubernetes.</p></div>
+      <div class="skill"><h3>AI/ML Infrastructure</h3><p>AI inference platforms, GPU workload scheduling, NVIDIA GPU infrastructure, model serving, containerized AI workloads, OpenTelemetry, GitHub Copilot, Amazon Q Developer.</p></div>
+      <div class="skill"><h3>Infrastructure as Code</h3><p>Terraform modules, remote state, workspaces, drift detection, AWS CloudFormation, Azure ARM templates, modular reusable components, automated scaling.</p></div>
+      <div class="skill"><h3>CI/CD &amp; Release Engineering</h3><p>Jenkins, GitHub Actions, GitLab CI/CD, Azure DevOps, blue-green, canary and rolling deployments, Nexus, Artifactory, security scanning in pipelines.</p></div>
+      <div class="skill"><h3>Cloud Platforms</h3><p>AWS — EC2, EKS, ECS, Lambda, S3, RDS, VPC, IAM, Route 53, CloudFront. Azure — AKS, VNets, Azure AD, Key Vault, App Services. HA, fault tolerance, disaster recovery.</p></div>
+      <div class="skill"><h3>Observability &amp; Reliability</h3><p>Prometheus, Grafana, CloudWatch, Azure Monitor, ELK Stack, OpenTelemetry, distributed tracing, incident response, root-cause analysis, SLA/SLO and SRE practices.</p></div>
+      <div class="skill"><h3>Programming &amp; Scripting</h3><p>Python (automation &amp; Boto3), Go, Bash/Shell, YAML, JSON, HCL, PowerShell.</p></div>
+      <div class="skill"><h3>Ways of Working</h3><p>Developer enablement, platform standardization, documentation, and partnering with application and AI/ML teams to remove delivery friction.</p></div>
+      <div class="skill"><h3>Focus Areas</h3><p>Platform engineering, Kubernetes, DevOps, SRE, cloud platform, and MLOps roles — remote, hybrid, or on-site anywhere in the US.</p></div>
+    </div>
+  </div></section>
+
+  <section id="certifications"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Credentials</div><h2>Certified, and<br>formally trained.</h2></div></div>
+    <div class="certs">
+      <div class="cert"><div class="badge">CKA</div><div><h3>Certified Kubernetes Administrator</h3><p>CNCF / Linux Foundation — cluster architecture, workloads, networking, storage, and troubleshooting.</p></div></div>
+      <div class="cert"><div class="badge">AWS</div><div><h3>AWS Certified Solutions Architect — Associate</h3><p>Designing resilient, secure, high-performing architectures on Amazon Web Services.</p></div></div>
+      <div class="cert edu"><div class="badge">M.S.</div><div><h3>M.S. in Data Analytics</h3><p>Indiana Wesleyan University · May 2025 — the analytical foundation behind data-driven platform and AI infrastructure work.</p></div></div>
+    </div>
+  </div></section>
+
+  <div class="wrap"><div class="contact" id="contact">
+    <div>
+      <div class="eyebrow" style="color:#5eead4">Let’s talk platforms</div>
+      <h2>Building a Kubernetes platform — or a team to run one?</h2>
+      <p>I’m based in Atlanta, Georgia, and open to remote, hybrid, and on-site platform, Kubernetes, DevOps, SRE, cloud, and MLOps roles across the United States, including relocation.</p>
+    </div>
+    <div class="contact-actions">
+      <a href="https://www.linkedin.com/in/ram-polarapu-034435246/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+      <a href="https://github.com/RamPo312" target="_blank" rel="noopener"><span>GitHub · @RamPo312</span><span>↗</span></a>
+      <button type="button" id="copyEmail"><span>polarapuram@gmail.com</span><span>Copy</span></button>
+      <a href="mailto:polarapuram@gmail.com?subject=Platform%20Engineering%20Opportunity%20for%20Ram%20Polarapu"><span>Send an email</span><span>→</span></a>
+    </div>
+  </div></div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="year"></span> Ram Polarapu · Kubernetes &amp; Platform Engineer</span>
+  <span>Atlanta, GA · <a href="https://www.linkedin.com/in/ram-polarapu-034435246/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/RamPo312" target="_blank" rel="noopener">GitHub</a></span>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+var buttons = document.querySelectorAll('[data-filter]');
+var cards = document.querySelectorAll('[data-tags]');
+buttons.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    var f = btn.getAttribute('data-filter');
+    cards.forEach(function(card){
+      var show = f === 'all' || card.getAttribute('data-tags').split(' ').indexOf(f) !== -1;
+      card.classList.toggle('hidden', !show);
+    });
+  });
+});
+
+var toast = document.getElementById('toast');
+document.getElementById('copyEmail').addEventListener('click', function(){
+  var email = 'polarapuram@gmail.com';
+  function done(){ toast.textContent = 'Email copied: ' + email; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 2600); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(done).catch(done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>
